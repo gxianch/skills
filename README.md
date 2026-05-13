@@ -174,3 +174,84 @@ Tools I keep around but rarely use.
 - **[migrate-to-shoehorn](./skills/misc/migrate-to-shoehorn/SKILL.md)** — Migrate test files from `as` type assertions to @total-typescript/shoehorn.
 - **[scaffold-exercises](./skills/misc/scaffold-exercises/SKILL.md)** — Create exercise directory structures with sections, problems, solutions, and explainers.
 - **[setup-pre-commit](./skills/misc/setup-pre-commit/SKILL.md)** — Set up Husky pre-commit hooks with lint-staged, Prettier, type checking, and tests.
+
+## 快速开始（30秒安装）
+
+1. 运行 skills.sh 安装器：
+
+```bash
+npx skills@latest add mattpocock/skills
+```
+
+2. 选择你想要的 skills，以及要安装到哪些编程 agent 上。**务必选择 `/setup-matt-pocock-skills`**。
+
+3. 在你的 agent 中运行 `/setup-matt-pocock-skills`，它会：
+   - 询问你使用哪个 issue 跟踪器（GitHub、Linear 或本地文件）
+   - 询问你分类 issue 时使用的标签
+   - 询问你想把生成的文档保存在哪里
+
+4. 完成，可以开始使用了。
+
+## 为什么要用这些 Skills
+
+### #1：Agent 没有做我想要的事
+
+**问题**：软件开发中最常见的失败模式是对齐偏差。你以为 agent 理解了你的意图，结果它做出来的东西完全不是你想要的。
+
+**解决方案**：使用追问会话，让 agent 在开始之前向你提出详细问题：
+
+- [`/grill-me`](./skills/productivity/grill-me/SKILL.md) — 非代码场景
+- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) — 代码场景，额外维护领域词汇表和 ADR
+
+### #2：Agent 输出太啰嗦
+
+**问题**：Agent 被丢进一个项目，边做边猜术语，结果用 20 个词说一件 1 个词就能说清的事。
+
+**解决方案**：建立共享语言。[`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) 会帮你维护一个 `CONTEXT.md`，让 agent 用项目自己的术语说话——变量命名更一致，代码更易导航，token 消耗更少。
+
+### #3：代码跑不起来
+
+**问题**：即使对齐了，agent 产出的代码质量仍然参差不齐。
+
+**解决方案**：建立反馈循环。[`/tdd`](./skills/engineering/tdd/SKILL.md) 强制红绿重构循环，[`/diagnose`](./skills/engineering/diagnose/SKILL.md) 把最佳调试实践封装成一个简单的诊断流程。
+
+### #4：代码变成了一团乱麻
+
+**问题**：Agent 加速了编码，也加速了软件熵增。代码库以前所未有的速度变得复杂难改。
+
+**解决方案**：关注代码设计。[`/improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) 帮你找到深化机会，建议每隔几天跑一次。
+
+## 参考
+
+### 工程类
+
+日常代码工作使用的 skills。
+
+- **[diagnose](./skills/engineering/diagnose/SKILL.md)** — 疑难 bug 和性能回归的纪律性诊断循环：复现→最小化→假设→检测→修复→回归测试。
+- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** — 针对现有领域模型追问你的计划，锐化术语，内联更新 `CONTEXT.md` 和 ADR。
+- **[triage](./skills/engineering/triage/SKILL.md)** — 通过分类角色状态机对 issue 进行分类。
+- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)** — 在代码库中寻找深化机会，以 `CONTEXT.md` 的领域语言和 `docs/adr/` 的决策为参考。
+- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** — 为每个仓库搭建配置脚手架（issue 跟踪器、分类标签词汇表、领域文档布局）。在首次使用其他工程 skills 之前运行一次。
+- **[tdd](./skills/engineering/tdd/SKILL.md)** — 测试驱动开发，红绿重构循环，每次一个垂直切片地构建功能或修复 bug。
+- **[to-issues](./skills/engineering/to-issues/SKILL.md)** — 将任何计划、规范或 PRD 分解为可独立获取的 issue，使用垂直切片。
+- **[to-prd](./skills/engineering/to-prd/SKILL.md)** — 将当前对话上下文转换为 PRD 并提交为 issue，无需采访——直接综合已讨论的内容。
+- **[zoom-out](./skills/engineering/zoom-out/SKILL.md)** — 让 agent 放大视野，对不熟悉的代码区域给出更高层次的视角。
+- **[prototype](./skills/engineering/prototype/SKILL.md)** — 构建一次性原型来充实设计——可运行的终端应用（逻辑/状态问题）或多个可切换的 UI 变体。
+
+### 效率类
+
+通用工作流工具，不限于代码。
+
+- **[caveman](./skills/productivity/caveman/SKILL.md)** — 超压缩通信模式，去掉填充词，token 使用量减少约 75%，技术准确性不变。
+- **[grill-me](./skills/productivity/grill-me/SKILL.md)** — 对计划或设计进行无情追问，直到决策树的每个分支都解决。
+- **[handoff](./skills/productivity/handoff/SKILL.md)** — 将当前对话压缩为交接文档，供另一个 agent 继续工作。
+- **[write-a-skill](./skills/productivity/write-a-skill/SKILL.md)** — 创建具有适当结构、渐进式披露和捆绑资源的新 skill。
+
+### 杂项
+
+偶尔用到的工具。
+
+- **[git-guardrails-claude-code](./skills/misc/git-guardrails-claude-code/SKILL.md)** — 设置 Claude Code hooks，在执行前阻止危险的 git 命令（push、reset --hard、clean 等）。
+- **[migrate-to-shoehorn](./skills/misc/migrate-to-shoehorn/SKILL.md)** — 将测试文件从 `as` 类型断言迁移到 @total-typescript/shoehorn。
+- **[scaffold-exercises](./skills/misc/scaffold-exercises/SKILL.md)** — 创建包含章节、题目、解答和讲解的练习目录结构。
+- **[setup-pre-commit](./skills/misc/setup-pre-commit/SKILL.md)** — 设置带有 lint-staged、Prettier、类型检查和测试的 Husky pre-commit hooks。

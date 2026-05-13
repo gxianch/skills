@@ -1,44 +1,44 @@
 ---
 name: git-guardrails-claude-code
-description: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.
+description: 设置Claude Code hooks，在执行前阻止危险的git命令（push、reset --hard、clean、branch -D等）。当用户想要防止破坏性git操作、添加git安全hooks，或在Claude Code中阻止git push/reset时使用。
 ---
 
-# Setup Git Guardrails
+# 设置Git安全护栏
 
-Sets up a PreToolUse hook that intercepts and blocks dangerous git commands before Claude executes them.
+设置一个PreToolUse hook，在Claude执行危险git命令之前拦截并阻止它们。
 
-## What Gets Blocked
+## 被阻止的命令
 
-- `git push` (all variants including `--force`)
+- `git push`（所有变体，包括`--force`）
 - `git reset --hard`
 - `git clean -f` / `git clean -fd`
 - `git branch -D`
 - `git checkout .` / `git restore .`
 
-When blocked, Claude sees a message telling it that it does not have authority to access these commands.
+被阻止时，Claude会看到一条消息，告诉它没有权限访问这些命令。
 
-## Steps
+## 步骤
 
-### 1. Ask scope
+### 1. 询问范围
 
-Ask the user: install for **this project only** (`.claude/settings.json`) or **all projects** (`~/.claude/settings.json`)?
+询问用户：仅为**此项目**安装（`.claude/settings.json`）还是**所有项目**（`~/.claude/settings.json`）？
 
-### 2. Copy the hook script
+### 2. 复制hook脚本
 
-The bundled script is at: [scripts/block-dangerous-git.sh](scripts/block-dangerous-git.sh)
+捆绑的脚本位于：[scripts/block-dangerous-git.sh](scripts/block-dangerous-git.sh)
 
-Copy it to the target location based on scope:
+根据范围复制到目标位置：
 
-- **Project**: `.claude/hooks/block-dangerous-git.sh`
-- **Global**: `~/.claude/hooks/block-dangerous-git.sh`
+- **项目**：`.claude/hooks/block-dangerous-git.sh`
+- **全局**：`~/.claude/hooks/block-dangerous-git.sh`
 
-Make it executable with `chmod +x`.
+用`chmod +x`使其可执行。
 
-### 3. Add hook to settings
+### 3. 将hook添加到设置
 
-Add to the appropriate settings file:
+添加到相应的设置文件：
 
-**Project** (`.claude/settings.json`):
+**项目**（`.claude/settings.json`）：
 
 ```json
 {
@@ -58,7 +58,7 @@ Add to the appropriate settings file:
 }
 ```
 
-**Global** (`~/.claude/settings.json`):
+**全局**（`~/.claude/settings.json`）：
 
 ```json
 {
@@ -78,18 +78,18 @@ Add to the appropriate settings file:
 }
 ```
 
-If the settings file already exists, merge the hook into existing `hooks.PreToolUse` array — don't overwrite other settings.
+如果设置文件已存在，将hook合并到现有的`hooks.PreToolUse`数组中——不要覆盖其他设置。
 
-### 4. Ask about customization
+### 4. 询问自定义
 
-Ask if user wants to add or remove any patterns from the blocked list. Edit the copied script accordingly.
+询问用户是否想在被阻止列表中添加或删除任何模式。相应地编辑复制的脚本。
 
-### 5. Verify
+### 5. 验证
 
-Run a quick test:
+运行快速测试：
 
 ```bash
 echo '{"tool_input":{"command":"git push origin main"}}' | <path-to-script>
 ```
 
-Should exit with code 2 and print a BLOCKED message to stderr.
+应该以代码2退出并向stderr打印BLOCKED消息。

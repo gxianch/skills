@@ -1,71 +1,71 @@
 ---
 name: improve-codebase-architecture
-description: Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable.
+description: 在代码库中寻找 deepening 机会，以CONTEXT.md中的领域语言和docs/adr/中的决策为参考。当用户想要改进架构、寻找重构机会、整合紧耦合模块，或使代码库更可测试和AI可导航时使用。
 ---
 
-# Improve Codebase Architecture
+# 改进代码库架构
 
-Surface architectural friction and propose **deepening opportunities** — refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
+找出架构摩擦并提出 **deepening 机会**——将 shallow module 转变为 deep module 的重构。目标是可测试性和AI可导航性。
 
-## Glossary
+## 词汇表
 
-Use these terms exactly in every suggestion. Consistent language is the point — don't drift into "component," "service," "API," or "boundary." Full definitions in [LANGUAGE.md](LANGUAGE.md).
+在每个建议中精确使用这些术语。一致的语言才是重点——不要漂移到"组件"、"服务"、"API"或"边界"。完整定义见[LANGUAGE.md](LANGUAGE.md)。
 
-- **Module** — anything with an interface and an implementation (function, class, package, slice).
-- **Interface** — everything a caller must know to use the module: types, invariants, error modes, ordering, config. Not just the type signature.
-- **Implementation** — the code inside.
-- **Depth** — leverage at the interface: a lot of behaviour behind a small interface. **Deep** = high leverage. **Shallow** = interface nearly as complex as the implementation.
-- **Seam** — where an interface lives; a place behaviour can be altered without editing in place. (Use this, not "boundary.")
-- **Adapter** — a concrete thing satisfying an interface at a seam.
-- **Leverage** — what callers get from depth.
-- **Locality** — what maintainers get from depth: change, bugs, knowledge concentrated in one place.
+- **模块（Module）** — 任何有接口和实现的东西（函数、类、包、切片）。
+- **接口（Interface）** — 调用者使用模块必须知道的一切：类型、不变量、错误模式、顺序、配置。不仅仅是类型签名。
+- **实现（Implementation）** — 内部代码。
+- **深度（Depth）** — 接口处的杠杆：小接口背后有大量行为。**深** = 高杠杆。**浅** = 接口几乎和实现一样复杂。
+- **接缝（Seam）** — 接口所在的地方；可以在不就地编辑的情况下改变行为的地方。（用这个，不用"边界"。）
+- **适配器（Adapter）** — 在接缝处满足接口的具体东西。
+- **杠杆（Leverage）** — 调用者从深度获得的东西。
+- **局部性（Locality）** — 维护者从深度获得的东西：变更、bug、知识集中在一个地方。
 
-Key principles (see [LANGUAGE.md](LANGUAGE.md) for the full list):
+关键原则（完整列表见[LANGUAGE.md](LANGUAGE.md)）：
 
-- **Deletion test**: imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
-- **The interface is the test surface.**
-- **One adapter = hypothetical seam. Two adapters = real seam.**
+- **删除测试**：想象删除该模块。如果复杂性消失，它是一个传递层。如果复杂性在N个调用者中重新出现，它在发挥作用。
+- **接口是测试面。**
+- **一个适配器 = 假设性接缝。两个适配器 = 真实接缝。**
 
-This skill is _informed_ by the project's domain model. The domain language gives names to good seams; ADRs record decisions the skill should not re-litigate.
+此skill以项目的领域模型为_参考_。领域语言为好的 seam 命名；ADR记录skill不应重新争论的决策。
 
-## Process
+## 流程
 
-### 1. Explore
+### 1. 探索
 
-Read the project's domain glossary and any ADRs in the area you're touching first.
+首先阅读项目的领域词汇表和你所涉及区域的任何ADR。
 
-Then use the Agent tool with `subagent_type=Explore` to walk the codebase. Don't follow rigid heuristics — explore organically and note where you experience friction:
+然后使用`subagent_type=Explore`的Agent工具遍历代码库。不要遵循僵化的启发式——有机地探索并注意你遇到摩擦的地方：
 
-- Where does understanding one concept require bouncing between many small modules?
-- Where are modules **shallow** — interface nearly as complex as the implementation?
-- Where have pure functions been extracted just for testability, but the real bugs hide in how they're called (no **locality**)?
-- Where do tightly-coupled modules leak across their seams?
-- Which parts of the codebase are untested, or hard to test through their current interface?
+- 理解一个概念需要在许多小模块之间跳转的地方？
+- 模块**浅**的地方——接口几乎和实现一样复杂？
+- 纯函数仅为可测试性而提取，但真正的bug隐藏在它们的调用方式中（没有 **locality**）？
+- 紧耦合模块跨越其 seam 泄漏的地方？
+- 代码库中未测试或难以通过当前接口测试的部分？
 
-Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
+对任何你怀疑是浅的东西应用**删除测试**：删除它会集中复杂性，还是只是移动它？"是的，集中"是你想要的信号。
 
-### 2. Present candidates
+### 2. 呈现候选
 
-Present a numbered list of deepening opportunities. For each candidate:
+呈现 deepening 机会的编号列表。对于每个候选：
 
-- **Files** — which files/modules are involved
-- **Problem** — why the current architecture is causing friction
-- **Solution** — plain English description of what would change
-- **Benefits** — explained in terms of locality and leverage, and also in how tests would improve
+- **文件** — 涉及哪些文件/模块
+- **问题** — 为什么当前架构造成摩擦
+- **解决方案** — 用简单语言描述会发生什么变化
+- **收益** — 用 locality 和 leverage 来解释，以及测试将如何改进
 
-**Use CONTEXT.md vocabulary for the domain, and [LANGUAGE.md](LANGUAGE.md) vocabulary for the architecture.** If `CONTEXT.md` defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service."
+**对领域使用CONTEXT.md词汇，对架构使用[LANGUAGE.md](LANGUAGE.md)词汇。** 如果`CONTEXT.md`定义了"Order"，谈论"Order接收模块"——而不是"FooBarHandler"，也不是"Order服务"。
 
-**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly (e.g. _"contradicts ADR-0007 — but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
+**ADR冲突**：如果候选与现有ADR矛盾，只有在摩擦足够真实值得重新审视ADR时才提出。明确标记（例如_"与ADR-0007矛盾——但值得重新讨论，因为……"_）。不要列出ADR禁止的每个理论重构。
 
-Do NOT propose interfaces yet. Ask the user: "Which of these would you like to explore?"
+还不要提出接口。询问用户："你想探索哪些？"
 
-### 3. Grilling loop
+### 3. 追问循环
 
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+一旦用户选择了候选，进入追问对话。与他们一起走设计树——约束、依赖、deepening 后的模块形状、seam 后面是什么、哪些测试存活。
 
-Side effects happen inline as decisions crystallize:
+副作用在决策结晶时内联发生：
 
-- **Naming a deepened module after a concept not in `CONTEXT.md`?** Add the term to `CONTEXT.md` — same discipline as `/grill-with-docs` (see [CONTEXT-FORMAT.md](../grill-with-docs/CONTEXT-FORMAT.md)). Create the file lazily if it doesn't exist.
-- **Sharpening a fuzzy term during the conversation?** Update `CONTEXT.md` right there.
-- **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing — skip ephemeral reasons ("not worth it right now") and self-evident ones. See [ADR-FORMAT.md](../grill-with-docs/ADR-FORMAT.md).
-- **Want to explore alternative interfaces for the deepened module?** See [INTERFACE-DESIGN.md](INTERFACE-DESIGN.md).
+- **以`CONTEXT.md`中没有的概念命名 deepening 后的模块？** 将术语添加到`CONTEXT.md`——与`/grill-with-docs`相同的纪律（见[CONTEXT-FORMAT.md](../grill-with-docs/CONTEXT-FORMAT.md)）。如果文件不存在，懒惰地创建它。
+- **在对话中锐化模糊术语？** 就在那里更新`CONTEXT.md`。
+- **用户以有分量的理由拒绝候选？** 提供ADR，框架为：_"要我将此记录为ADR，以便未来的架构审查不会重新建议它吗？"_ 只有当理由实际上会被未来的探索者需要以避免重新建议同样的东西时才提供——跳过短暂的理由（"现在不值得"）和不言而喻的理由。见[ADR-FORMAT.md](../grill-with-docs/ADR-FORMAT.md)。
+- **想探索 deepening 后模块的替代接口？** 见[INTERFACE-DESIGN.md](INTERFACE-DESIGN.md)。

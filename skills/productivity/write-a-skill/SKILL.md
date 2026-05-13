@@ -1,117 +1,117 @@
 ---
 name: write-a-skill
-description: Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill.
+description: 创建具有适当结构、渐进式披露和捆绑资源的新agent skill。当用户想要创建、编写或构建新skill时使用。
 ---
 
-# Writing Skills
+# 编写Skills
 
-## Process
+## 流程
 
-1. **Gather requirements** - ask user about:
-   - What task/domain does the skill cover?
-   - What specific use cases should it handle?
-   - Does it need executable scripts or just instructions?
-   - Any reference materials to include?
+1. **收集需求** - 询问用户：
+   - 这个skill涵盖什么任务/领域？
+   - 它应该处理哪些具体用例？
+   - 它需要可执行脚本还是只需要指令？
+   - 有什么参考材料要包含吗？
 
-2. **Draft the skill** - create:
-   - SKILL.md with concise instructions
-   - Additional reference files if content exceeds 500 lines
-   - Utility scripts if deterministic operations needed
+2. **起草skill** - 创建：
+   - 包含简洁指令的SKILL.md
+   - 如果内容超过500行，添加额外的参考文件
+   - 如果需要确定性操作，添加实用脚本
 
-3. **Review with user** - present draft and ask:
-   - Does this cover your use cases?
-   - Anything missing or unclear?
-   - Should any section be more/less detailed?
+3. **与用户审查** - 呈现草稿并询问：
+   - 这涵盖了你的用例吗？
+   - 有什么遗漏或不清楚的吗？
+   - 某些部分应该更详细/更简洁吗？
 
-## Skill Structure
+## Skill结构
 
 ```
 skill-name/
-├── SKILL.md           # Main instructions (required)
-├── REFERENCE.md       # Detailed docs (if needed)
-├── EXAMPLES.md        # Usage examples (if needed)
-└── scripts/           # Utility scripts (if needed)
+├── SKILL.md           # 主要指令（必需）
+├── REFERENCE.md       # 详细文档（如需要）
+├── EXAMPLES.md        # 使用示例（如需要）
+└── scripts/           # 实用脚本（如需要）
     └── helper.js
 ```
 
-## SKILL.md Template
+## SKILL.md模板
 
 ```md
 ---
 name: skill-name
-description: Brief description of capability. Use when [specific triggers].
+description: 能力的简短描述。当[具体触发条件]时使用。
 ---
 
-# Skill Name
+# Skill名称
 
-## Quick start
+## 快速开始
 
-[Minimal working example]
+[最小工作示例]
 
-## Workflows
+## 工作流
 
-[Step-by-step processes with checklists for complex tasks]
+[复杂任务的分步流程和检查清单]
 
-## Advanced features
+## 高级功能
 
-[Link to separate files: See [REFERENCE.md](REFERENCE.md)]
+[链接到单独文件：见[REFERENCE.md](REFERENCE.md)]
 ```
 
-## Description Requirements
+## Description要求
 
-The description is **the only thing your agent sees** when deciding which skill to load. It's surfaced in the system prompt alongside all other installed skills. Your agent reads these descriptions and picks the relevant skill based on the user's request.
+description是**你的agent在决定加载哪个skill时看到的唯一内容**。它与所有其他已安装的skills一起出现在系统提示中。你的agent读取这些描述并根据用户的请求选择相关skill。
 
-**Goal**: Give your agent just enough info to know:
+**目标**：给你的agent足够的信息来了解：
 
-1. What capability this skill provides
-2. When/why to trigger it (specific keywords, contexts, file types)
+1. 这个skill提供什么能力
+2. 何时/为什么触发它（具体关键词、上下文、文件类型）
 
-**Format**:
+**格式**：
 
-- Max 1024 chars
-- Write in third person
-- First sentence: what it does
-- Second sentence: "Use when [specific triggers]"
+- 最多1024个字符
+- 用第三人称写
+- 第一句：它做什么
+- 第二句："当[具体触发条件]时使用"
 
-**Good example**:
-
-```
-Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when user mentions PDFs, forms, or document extraction.
-```
-
-**Bad example**:
+**好的示例**：
 
 ```
-Helps with documents.
+从PDF文件中提取文本和表格，填写表单，合并文档。当处理PDF文件或用户提到PDF、表单或文档提取时使用。
 ```
 
-The bad example gives your agent no way to distinguish this from other document skills.
+**坏的示例**：
 
-## When to Add Scripts
+```
+帮助处理文档。
+```
 
-Add utility scripts when:
+坏的示例让你的agent无法将其与其他文档skills区分开来。
 
-- Operation is deterministic (validation, formatting)
-- Same code would be generated repeatedly
-- Errors need explicit handling
+## 何时添加脚本
 
-Scripts save tokens and improve reliability vs generated code.
+在以下情况下添加实用脚本：
 
-## When to Split Files
+- 操作是确定性的（验证、格式化）
+- 相同的代码会被反复生成
+- 错误需要显式处理
 
-Split into separate files when:
+脚本节省token并提高可靠性，优于生成的代码。
 
-- SKILL.md exceeds 100 lines
-- Content has distinct domains (finance vs sales schemas)
-- Advanced features are rarely needed
+## 何时拆分文件
 
-## Review Checklist
+在以下情况下拆分为单独文件：
 
-After drafting, verify:
+- SKILL.md超过100行
+- 内容有不同的领域（财务vs销售schema）
+- 高级功能很少需要
 
-- [ ] Description includes triggers ("Use when...")
-- [ ] SKILL.md under 100 lines
-- [ ] No time-sensitive info
-- [ ] Consistent terminology
-- [ ] Concrete examples included
-- [ ] References one level deep
+## 审查检查清单
+
+起草后，验证：
+
+- [ ] Description包含触发条件（"当……时使用"）
+- [ ] SKILL.md不超过100行
+- [ ] 没有时效性信息
+- [ ] 术语一致
+- [ ] 包含具体示例
+- [ ] 引用只有一层深度
